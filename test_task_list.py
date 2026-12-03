@@ -42,6 +42,12 @@ request = {
 }
 """
 
+"""
+request = {
+    "action": "List"
+}
+"""
+
 socket.send_json(request)
 
 response = socket.recv_json()

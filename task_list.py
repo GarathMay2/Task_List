@@ -26,7 +26,7 @@ context  = zmq.Context()
 socket   = context.socket(zmq.REP)
 
 # this is the socket the microservice will receive connections with
-socket.bind("tcp://127.0.0.1:5555")
+socket.bind("tcp://127.0.0.1:5556")
 
 # this is what allows the microservice to wait for incoming requests,
 # when it receives JSON data, it will print Received and send a success
