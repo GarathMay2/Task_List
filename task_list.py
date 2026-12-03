@@ -301,6 +301,12 @@ while True:
             "success": True, "Confirmed": "Your Task has been removed"
         })
 
+    # lists out the tasks saved in task_list
+    elif action == "List":
+        socket.send_json({
+            "success": True, "tasks": task_list
+        })
+
     else:
         socket.send_json({
             "success": False, "error": "Invalid Action: Expected 'Complete', 'Incomplete', 'Move', or 'Remove'"
