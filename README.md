@@ -1,7 +1,7 @@
 VIEW IN CODE FORMAT TO SEE CODING CHUNKS CORRECTLY 
 
 # Task_List
-This microservice allows a user to keep track of completed, incomplete, and upcoming tasks. They can also move and remove tasks.
+This microservice allows a user to keep track of completed, incomplete, and upcoming tasks. They can also move and remove tasks, as well as show the whole task list. 
 
 
 !!! IMPORTANT !!!
@@ -9,7 +9,7 @@ This microservice allows a user to keep track of completed, incomplete, and upco
 
 When implementing these in your own main program, you will need to create new endpoints for the microservice. Something like:
 
-TICKET_ENDPOINT = "tcp://127.0.0.1:5555" 
+TICKET_ENDPOINT = "tcp://127.0.0.1:5555" #port number should increment by 1 base on how many ports you have
 
 # endpoint is the various microservices you connect to, the request is the
 # associated request that microservice accepts. 
@@ -112,6 +112,9 @@ Setup of each of the requests:
     "action": "Remove"
     "task": "Task I Completed"
   }
+
+- request = {
+    "action": "List"
   
 
 
