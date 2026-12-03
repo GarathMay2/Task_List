@@ -4,11 +4,11 @@ context = zmq.Context()
 socket = context.socket(zmq.REQ)
 
 socket.connect("tcp://127.0.0.1:5555")
+
 """
 request = {
     "action": "Completed",
-    "task": "Figured Out Lists",
-    "description": "Successful microservice addition"
+    "task": "Figured Out Lists"
 }
 """
 
@@ -26,15 +26,21 @@ request = {
 }
 """
 
+"""
 request = {
     "action": "Move",
-    "task": "giggity",
+    "task": "Figured Out Lists",
     "old": "Incomplete",
     "new": "Upcoming"
-
 }
+"""
 
-
+"""
+request = {
+    "action": "Remove",
+    "task": "Figured Out Lists"
+}
+"""
 
 socket.send_json(request)
 

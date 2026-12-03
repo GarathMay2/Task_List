@@ -84,7 +84,7 @@ while True:
             continue
 
         # when the description doesn't exist, it will be omitted from the json
-        if description is not None or len(description) == 0:
+        if description is None or len(description) == 0:
             completed.append({"task": task})
         else:
             completed.append({"task": task, "description": description})
@@ -100,7 +100,7 @@ while True:
     # INCOMPLETE
     #
 
-    if action == "Incomplete":
+    elif action == "Incomplete":
         type = incomplete
         task = request.get("task")
         description = request.get("description")
@@ -156,7 +156,7 @@ while True:
     # UPCOMING
     #
 
-    if action == "Upcoming":
+    elif action == "Upcoming":
         type = upcoming
         task = request.get("task")
         description = request.get("description")
@@ -211,7 +211,7 @@ while True:
     # MOVE
     #
 
-    if action == "Move":
+    elif action == "Move":
 
         task = request.get("task")
         old = request.get("old")
@@ -255,7 +255,7 @@ while True:
     # REMOVE
     #
 
-    if action == "Remove":
+    elif action == "Remove":
         task = request.get("task")
 
         # no task input
@@ -279,13 +279,22 @@ while True:
             })
             continue
 
-        if task not in task_list:
+        # matches the input task with those in the .json file
+        matches = [(type, entry)
+                    for type in (completed, incomplete, upcoming)
+                    for entry in type
+                    if entry["task"] == task
+        ]
+
+        if not matches:
             socket.send_json({
                 "success": False, "error": "Task does not exist"
             })
             continue
 
-        del task_list[task]
+        type, entry = matches[0]
+        type.remove(entry)
+
         with open("task_list.json", "w") as file:
             json.dump(task_list, file, indent = 4)
         socket.send_json({
