@@ -70,24 +70,20 @@ while True:
             })
             continue
 
-        # descriptions can be empty or blank, but they must be a string
-        if description is None:
-            description = "None"
-
-        if len(description) == 0:
-            description = "None"
-
-        if not isinstance(description, str):
+        # when the description doesn't exist, it will be omitted from the json.
+        # if it does exist, it will be included
+        if description is not None and not isinstance(description, str):
             socket.send_json({
-                "success": False, "error": "Invalid Type: description must be a string"
+                "success": False,
+                "error": "Task must be a string or nothing."
             })
             continue
 
-        # when the description doesn't exist, it will be omitted from the json
-        if description is None or len(description) == 0:
-            completed.append({"task": task})
-        else:
-            completed.append({"task": task, "description": description})
+        entry = {"task": task}
+        if description is not None and description.strip():
+            entry["description"] = description.strip()
+
+        completed.append(entry)
 
         with open("task_list.json", "w") as file:
             json.dump(task_list, file, indent = 4)
@@ -126,23 +122,20 @@ while True:
             })
             continue
 
-        # descriptions can be empty or blank, but they must be a string
-        if description is None:
-            description = "None"
-
-        if len(description) == 0:
-            description = "None"
-
-        if not isinstance(description, str):
+        # when the description doesn't exist, it will be omitted from the json.
+        # if it does exist, it will be included
+        if description is not None and not isinstance(description, str):
             socket.send_json({
-                "success": False, "error": "Invalid Type: description must be a string"
+                "success": False,
+                "error": "Task must be a string or nothing."
             })
             continue
 
-        if description is not None or len(description) == 0:
-            incomplete.append({"task": task})
-        else:
-            incomplete.append({"task": task, "description": description})
+        entry = {"task": task}
+        if description is not None and description.strip():
+            entry["description"] = description.strip()
+
+        incomplete.append(entry)
 
         with open("task_list.json", "w") as file:
             json.dump(task_list, file, indent=4)
@@ -182,23 +175,20 @@ while True:
             })
             continue
 
-        # descriptions can be empty or blank, but they must be a string
-        if description is None:
-            description = "None"
-
-        if len(description) == 0:
-            description = "None"
-
-        if not isinstance(description, str):
+        # when the description doesn't exist, it will be omitted from the json.
+        # if it does exist, it will be included
+        if description is not None and not isinstance(description, str):
             socket.send_json({
-                "success": False, "error": "Invalid Type: description must be a string"
+                "success": False,
+                "error": "Task must be a string or nothing."
             })
             continue
 
-        if description is not None or len(description) == 0:
-            upcoming.append({"task": task})
-        else:
-            upcoming.append({"task": task, "description": description})
+        entry = {"task": task}
+        if description is not None and description.strip():
+            entry["description"] = description.strip()
+
+        upcoming.append(entry)
 
         with open("task_list.json", "w") as file:
             json.dump(task_list, file, indent=4)
