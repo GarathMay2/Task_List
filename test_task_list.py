@@ -5,6 +5,10 @@ socket = context.socket(zmq.REQ)
 
 socket.connect("tcp://127.0.0.1:5555")
 
+# REMOVE THE QUOTES BOTH BEFORE AND AFTER A SINGLE REQUEST TO TEST IT,
+# REPLACE THE QUOTES AFTERWARDS
+
+# COMPLETED
 """
 request = {
     "action": "Completed",
@@ -12,6 +16,7 @@ request = {
 }
 """
 
+# INCOMPLETE
 """
 request = {
     "action": "Incomplete",
@@ -26,6 +31,7 @@ request = {
 }
 """
 
+# MOVE
 """
 request = {
     "action": "Move",
@@ -35,6 +41,7 @@ request = {
 }
 """
 
+# REMOVE
 """
 request = {
     "action": "Remove",
@@ -42,6 +49,7 @@ request = {
 }
 """
 
+# LIST
 """
 request = {
     "action": "List"
